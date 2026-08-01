@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tafa - Échange & Écoute Solidaire</title>
+    <!-- Collection d'icônes Lucide -->
+    <script src="https://unpkg.com"></script>
+    <!-- Liaison du fichier de style personnalisé en CSS brut -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Section Principale (Hero) -->
+    <main class="hero">
+        <div class="hero-container">
+            <!-- Emblème de l'application -->
+            <div class="logo-box">
+                <i data-lucide="heart-handshake"></i>
+            </div>
+
+            <!-- Titre principal -->
+            <h1>Talk-koràna</h1>
+            
+            <!-- Accroches textuelles -->
+            <p class="slogan">Parlez pour apprendre. Écoutez pour soutenir.</p>
+            <p class="description">
+                La première plateforme solidaire à Madagascar. Améliorez vos compétences linguistiques ou trouvez un espace d'écoute anonyme et bienveillant en toute sécurité.
+            </p>
+
+            <!-- Zone d'appel à l'action -->
+            <div class="cta-group">
+                <button onclick="openModal('registerModal')" class="btn-main">
+                    Créer un compte
+                </button>
+                <button onclick="openModal('loginModal')" class="btn-secondary">
+                    Se connecter
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        &copy; 2026 Tafa App - Conçu pour Madagascar &bull; Un espace sécurisé et anonyme.
+    </footer>
+
+    <!-- ================= FENÊTRE MODALE INSCRIPTION ================= -->
+    <div id="registerModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button onclick="closeModal('registerModal')" class="btn-close">
+                <i data-lucide="x"></i>
+            </button>
+            <h2>Rejoindre Tafa</h2>
+            <p class="subtitle">Commencez votre voyage d'apprentissage ou de soutien.</p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Nom complet</label>
+                    <input type="text" id="regName" required placeholder="Ex: Rakoto Jean">
+                </div>
+                <div class="form-group">
+                    <label for="regNickname">Surnom / Pseudo <span>(Facultatif pour l'anonymat)</span></label>
+                    <input type="text" id="regNickname" placeholder="Ex: AnonymeMada">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Adresse Email</label>
+                    <input type="email" id="regEmail" required placeholder="nom@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Mot de passe</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Minimum 6 caractères">
+                </div>
+                <button type="submit" class="btn-submit-primary">
+                    Créer mon compte
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FENÊTRE MODALE CONNEXION ================= -->
+    <div id="loginModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button onclick="closeModal('loginModal')" class="btn-close">
+                <i data-lucide="x"></i>
+            </button>
+            <h2>Bon retour !</h2>
+            <p class="subtitle">Connectez-vous pour retrouver votre communauté.</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Adresse Email</label>
+                    <input type="email" id="loginEmail" required placeholder="nom@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" required placeholder="Votre mot de passe">
+                </div>
+                <div class="forgot-link-box">
+                    <button type="button" onclick="switchModal('loginModal', 'forgotModal')" class="link-action">
+                        Mot de passe oublié ?
+                    </button>
+                </div>
+                <button type="submit" class="btn-submit-primary">
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FENÊTRE MODALE MOT DE PASSE OUBLIÉ ================= -->
+    <div id="forgotModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <button onclick="closeModal('forgotModal')" class="btn-close">
+                <i data-lucide="x"></i>
+            </button>
+            <h2>Récupération</h2>
+            <p class="subtitle">Entrez votre email pour recevoir un lien de réinitialisation.</p>
+            
+            <form id="forgotForm">
+                <div class="form-group">
+                    <label for="forgotEmail">Adresse Email</label>
+                    <input type="email" id="forgotEmail" required placeholder="nom@exemple.com">
+                </div>
+                <button type="submit" class="btn-submit-success">
+                    Envoyer le lien
+                </button>
+                <div class="center-footer-link">
+                    <button type="button" onclick="switchModal('forgotModal', 'loginModal')" class="link-action">
+                        Retour à la connexion
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script de logique fonctionnelle Firebase -->
+    <script type="module" src="app.js"></script>
+    
+    <!-- Scripts de contrôle de l'interface utilisateur -->
+    <script>
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function switchModal(closeId, openId) { closeModal(closeId); openModal(openId); }
+        // Rendu immédiat des icônes
+        lucide.createIcons();
+    </script>
+</body>
+</html>
