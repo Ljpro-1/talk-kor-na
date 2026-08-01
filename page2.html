@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111827">
+
+    <title>Tafa - Tableau de Bord</title>
+
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <link rel="stylesheet" href="style5.css">
+</head>
+
+<body>
+
+<div id="appContainer">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="app-header">
+
+        <div class="header-user">
+
+            <div
+                class="avatar-placeholder"
+                id="userAvatar">
+                -
+            </div>
+
+            <div>
+
+                <h3 id="welcomeText">
+                    bienvenue😊...
+                </h3>
+
+                <p
+                    class="user-status"
+                    id="networkStatus">
+                    En ligne
+                </p>
+
+            </div>
+
+        </div>
+
+        <button
+            type="button"
+            id="logoutBtn"
+            class="btn-icon-nav"
+            title="Déconnexion">
+
+            <i data-lucide="log-out"></i>
+
+        </button>
+
+    </header>
+
+    <!-- ================= WIDGET PROFIL ================= -->
+
+    <section
+        id="profileWidget"
+        class="profile-widget hidden">
+
+        <div class="widget-info">
+
+            <h4>Complétez votre profil</h4>
+
+            <p>
+                Sélectionnez votre langue et votre âge.
+            </p>
+
+            <div class="progress-container">
+
+                <div
+                    id="profileProgress"
+                    class="progress-bar"
+                    style="width:0%;">
+                </div>
+
+            </div>
+
+            <span
+                id="progressText"
+                class="progress-text">
+
+                0% complet
+
+            </span>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-widget"
+            onclick="openModal('editProfileModal')">
+
+            Compléter
+
+        </button>
+
+    </section>
+
+    <!-- ================= MENU ================= -->
+
+    <nav class="main-tabs">
+
+        <button
+            type="button"
+            id="tabLangues"
+            class="tab-btn active"
+            onclick="switchMainSection('langues')">
+
+            <i data-lucide="languages"></i>
+
+            Échange Linguistique
+
+        </button>
+
+        <button
+            type="button"
+            id="tabEntraide"
+            class="tab-btn"
+            onclick="switchMainSection('entraide')">
+
+            <i data-lucide="heart"></i>
+
+            Entraide Anonyme
+
+        </button>
+
+    </nav>
+
+    <!-- ================= SECTION LANGUES ================= -->
+
+    <main
+        id="sectionLangues"
+        class="content-section">
+
+        <!-- Catégories -->
+
+        <div class="category-scroll">
+
+            <button
+                type="button"
+                class="category-badge active"
+                onclick="filterLanguage('all',event)">
+
+                Tous
+
+            </button>
+
+            <button
+                type="button"
+                class="category-badge"
+                onclick="filterLanguage('Anglais',event)">
+
+                Anglais
+
+            </button>
+
+            <button
+                type="button"
+                class="category-badge"
+                onclick="filterLanguage('Francais',event)">
+
+                Français
+
+            </button>
+
+            <button
+                type="button"
+                class="category-badge"
+                onclick="filterLanguage('Malagasy',event)">
+
+                Malagasy
+
+            </button>
+
+            <button
+                type="button"
+                class="category-badge"
+                onclick="filterLanguage('Allemand',event)">
+
+                Allemand
+
+            </button>
+
+            <button
+                type="button"
+                class="category-badge"
+                onclick="filterLanguage('Autre',event)">
+
+                Autre
+
+            </button>
+
+        </div>
+
+        <!-- Actions -->
+
+        <div class="section-actions">
+
+            <h2>Chambres actives</h2>
+
+            <button
+                type="button"
+                class="btn-create"
+                onclick="openModal('createRoomModal')">
+
+                <i data-lucide="plus-circle"></i>
+
+                Créer une chambre
+
+            </button>
+
+        </div>
+
+        <!-- Liste des chambres -->
+
+        <div
+            id="roomsContainer"
+            class="rooms-grid">
+
+            <div class="loading-placeholder">
+
+                Recherche de chambres...
+
+            </div>
+
+        </div>
+
+    </main>
+        <!-- ================= SECTION ENTRAIDE ================= -->
+
+    <main
+        id="sectionEntraide"
+        class="content-section hidden">
+
+        <div class="emergency-banner">
+
+            <h3>
+                <i data-lucide="shield-alert"></i>
+                Espace 100% Anonyme
+            </h3>
+
+            <p>
+                Votre identité réelle est protégée.
+                Seul votre pseudonyme est visible afin de
+                permettre un échange libre et sécurisé.
+            </p>
+
+        </div>
+
+        <div class="section-actions">
+
+            <h2>Salons d'écoute active</h2>
+
+            <button
+                type="button"
+                class="btn-create support-btn"
+                onclick="openModal('createSupportRoomModal')">
+
+                <i data-lucide="plus-circle"></i>
+
+                Ouvrir un salon d'aide
+
+            </button>
+
+        </div>
+
+        <div
+            id="supportRoomsContainer"
+            class="rooms-grid">
+
+            <div class="loading-placeholder">
+
+                Aucun salon actif.
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                 CHAMBRE DE DISCUSSION                 -->
+<!-- ===================================================== -->
+
+<div
+    id="roomViewContainer"
+    class="hidden">
+
+    <!-- HEADER -->
+
+    <header class="room-header">
+
+        <button
+            type="button"
+            class="btn-back"
+            onclick="quitterChambreActuelle()">
+
+            <i data-lucide="arrow-left"></i>
+
+            Retour
+
+        </button>
+
+        <div class="room-header-title">
+
+            <h3 id="activeRoomTitle">
+
+                Nom du salon
+
+            </h3>
+
+            <span
+                id="activeRoomBadge"
+                class="badge badge-lang">
+
+                Anglais
+
+            </span>
+
+        </div>
+
+        <button
+            type="button"
+            class="btn-share"
+            title="Inviter"
+            onclick="partagerLienChambre()">
+
+            <i data-lucide="share-2"></i>
+
+            Inviter
+
+        </button>
+        
+     
+
+    </header>
+
+    <!-- PARTICIPANTS -->
+
+    <section class="participants-box">
+
+        <h4>
+
+            Membres présents
+            (
+            <span id="participantCount">0</span>
+            /10)
+
+        </h4>
+
+        <div
+            id="participantsGridContainer"
+            class="participants-grid">
+
+            <!-- Généré par JavaScript -->
+
+        </div>
+
+    </section>
+
+    <!-- CHAT -->
+
+    <section class="chat-box-area">
+
+        <div
+            id="chatMessagesFlow"
+            class="chat-messages-flow">
+
+            <!-- Messages -->
+
+        </div>
+
+        <form
+            id="chatSendForm"
+            class="chat-input-bar">
+
+            <input
+                id="chatInputField"
+                type="text"
+                autocomplete="off"
+                maxlength="500"
+                placeholder="Tapez votre message..."
+                required>
+
+            <button
+                type="submit"
+                class="btn-send-msg">
+
+                <i data-lucide="send"></i>
+
+            </button>
+
+        </form>
+
+    </section>
+    <section class="voice-room-panel">
+
+
+    <div class="voice-header">
+
+        <h3>
+            🎧 Salon vocal
+        </h3>
+
+        <span id="voiceStatus">
+            Hors ligne
+        </span>
+
+    </div>
+
+
+
+    <div
+    id="voiceParticipants"
+    class="voice-participants">
+
+
+        <!-- Participants vocaux -->
+
+
+    </div>
+
+
+
+    <div class="voice-actions">
+
+
+        <button
+        type="button"
+        id="joinVoiceBtn"
+        class="voice-join-btn">
+
+            🎤 Rejoindre le vocal
+
+        </button>
+
+
+
+        <button
+        type="button"
+        id="muteVoiceBtn"
+        class="voice-mute-btn hidden">
+
+            🔇 Couper micro
+
+        </button>
+
+
+
+        <button
+        type="button"
+        id="leaveVoiceBtn"
+        class="voice-leave-btn hidden">
+
+            🚪 Quitter le vocal
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+</div>
+
+<!-- ===================================================== -->
+<!--                     MODAL PROFIL                      -->
+<!-- ===================================================== -->
+
+<div
+    id="editProfileModal"
+    class="modal-overlay hidden">
+
+    <div class="modal-card">
+
+        <button
+            type="button"
+            class="btn-close"
+            onclick="closeModal('editProfileModal')">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+        <h2>Mon Profil</h2>
+
+        <form id="profileForm">
+
+            <div class="form-group">
+
+                <label for="profileAge">
+
+                    Tranche d'âge
+
+                </label>
+
+                <select
+                    id="profileAge"
+                    required>
+
+                    <option value="">Sélectionnez...</option>
+
+                    <option value="1-10">1 à 10 ans</option>
+
+                    <option value="11-20">11 à 20 ans</option>
+
+                    <option value="21-30">21 à 30 ans</option>
+
+                    <option value="31-40">31 à 40 ans</option>
+
+                    <option value="41-50">41 à 50 ans</option>
+
+                    <option value="51+">
+                        Plus de 50 ans
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="profileLang">
+
+                    Langue à apprendre
+
+                </label>
+
+                <select
+                    id="profileLang"
+                    required>
+
+                    <option value="">Sélectionnez...</option>
+
+                    <option value="Anglais">Anglais</option>
+
+                    <option value="Francais">Français</option>
+
+                    <option value="Malagasy">Malagasy</option>
+
+                    <option value="Allemand">Allemand</option>
+
+                    <option value="Autre">Autre langue</option>
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn-submit-primary">
+
+                Enregistrer mon profil
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!--              MODAL CRÉATION CHAMBRE LANGUE            -->
+<!-- ===================================================== -->
+
+<div
+    id="createRoomModal"
+    class="modal-overlay hidden">
+
+    <div class="modal-card">
+
+        <button
+            type="button"
+            class="btn-close"
+            onclick="closeModal('createRoomModal')">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+
+        <h2>Nouvelle chambre</h2>
+
+
+        <form id="createRoomForm">
+
+
+            <div class="form-group">
+
+                <label for="roomName">
+                    Nom de la chambre
+                </label>
+
+                <input
+                    type="text"
+                    id="roomName"
+                    required
+                    maxlength="50"
+                    placeholder="Ex: Club Anglais Tana">
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="roomLang">
+                    Langue
+                </label>
+
+                <select
+                    id="roomLang"
+                    required>
+
+
+                    <option value="Anglais">
+                        Anglais
+                    </option>
+
+
+                    <option value="Francais">
+                        Français
+                    </option>
+
+
+                    <option value="Malagasy">
+                        Malagasy
+                    </option>
+
+
+                    <option value="Allemand">
+                        Allemand
+                    </option>
+
+
+                    <option value="Autre">
+                        Autre langue
+                    </option>
+
+
+                </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="roomAgeTarget">
+                    Tranche d'âge ciblée
+                </label>
+
+
+                <select
+                    id="roomAgeTarget"
+                    required>
+
+
+                    <option value="Tous">
+                        Tous âges confondus
+                    </option>
+
+
+                    <option value="1-10">
+                        1 à 10 ans
+                    </option>
+
+
+                    <option value="11-20">
+                        11 à 20 ans
+                    </option>
+
+
+                    <option value="21-30">
+                        21 à 30 ans
+                    </option>
+
+
+                    <option value="31+">
+                        Plus de 30 ans
+                    </option>
+
+
+                </select>
+
+            </div>
+
+
+
+            <button
+                type="submit"
+                class="btn-submit-primary">
+
+                <i data-lucide="rocket"></i>
+
+                Lancer la chambre
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!--              MODAL CRÉATION SALON ENTRAIDE            -->
+<!-- ===================================================== -->
+
+
+<div
+    id="createSupportRoomModal"
+    class="modal-overlay hidden">
+
+
+    <div class="modal-card">
+
+
+        <button
+            type="button"
+            class="btn-close"
+            onclick="closeModal('createSupportRoomModal')">
+
+            <i data-lucide="x"></i>
+
+        </button>
+
+
+
+        <h2>
+            Créer un salon d'entraide
+        </h2>
+
+
+
+        <form id="createSupportRoomForm">
+
+
+            <div class="form-group">
+
+
+                <label for="supportRoomName">
+
+                    Sujet / Motif de l'écoute
+
+                </label>
+
+
+
+                <input
+                    type="text"
+                    id="supportRoomName"
+                    maxlength="100"
+                    required
+                    placeholder="Ex: Stress, solitude, besoin de parler...">
+
+
+            </div>
+
+
+
+            <button
+                type="submit"
+                class="btn-submit-primary support-submit">
+
+                <i data-lucide="heart-handshake"></i>
+
+                Ouvrir le salon
+
+            </button>
+
+
+
+        </form>
+
+
+    </div>
+
+
+</div>
+
+<!-- ===================================================== -->
+<!--                    FIN DU CONTENU                    -->
+<!-- ===================================================== -->
+
+
+<!-- Firebase / logique application -->
+<script
+    type="module"
+    src="page2.js">
+</script>
+
+
+
+<!-- ===================================================== -->
+<!--              SCRIPTS INTERFACE RAPIDE                -->
+<!-- ===================================================== -->
+
+<script>
+
+
+// Ouvrir une fenêtre modale
+
+window.openModal = function(id){
+
+    const modal = document.getElementById(id);
+
+    if(modal){
+
+        modal.classList.remove("hidden");
+
+    }
+
+};
+
+
+
+
+// Fermer une fenêtre modale
+
+window.closeModal = function(id){
+
+    const modal = document.getElementById(id);
+
+    if(modal){
+
+        modal.classList.add("hidden");
+
+    }
+
+};
+
+
+
+
+// Fermer en cliquant à l'extérieur
+
+document
+.querySelectorAll(".modal-overlay")
+.forEach(modal=>{
+
+
+    modal.addEventListener("click",(event)=>{
+
+
+        if(event.target === modal){
+
+            modal.classList.add("hidden");
+
+        }
+
+
+    });
+
+
+});
+
+
+
+
+// Initialisation Lucide
+
+document.addEventListener(
+"DOMContentLoaded",
+()=>{
+
+
+    if(window.lucide){
+
+        lucide.createIcons();
+
+    }
+
+
+});
+
+
+
+
+// Rafraîchir les icônes après ajout dynamique
+
+window.refreshIcons = function(){
+
+    if(window.lucide){
+
+        lucide.createIcons();
+
+    }
+
+};
+
+
+</script>
+
+
+
+</body>
+</html>
